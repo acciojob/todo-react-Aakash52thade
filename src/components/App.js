@@ -1,11 +1,43 @@
-
-import React from "react";
+import React, {useState} from "react";
 import './../styles/App.css';
+import Todo from './Todo.js'
 
 const App = () => {
+  const [task, setTask] = useState("");
+  const [todos, setTodos] = useState([]);
+
+  const handleChange = (e) => {
+     const value = e.target.value;
+     setTask(value);      
+  }
+
+  const addTask = () => {
+    if(task.length >= 1){
+       setTodos([...todos, task])
+       setTask("")
+    }
+  }
+
+  const removeTodo = (index) => {
+     const updateData = todos.filter((_, i) => i !== index)
+     setTodos(updateData);
+  }
+
   return (
     <div>
-        {/* Do not remove the main div */}
+        <h1>To-do List</h1>
+
+        <input
+          type="text"
+          name="task"
+          value={task}
+          placeholder="add Todo"
+          onChange={handleChange}
+          data-testid="todo-input"
+        />
+        <button onClick={addTask} data-testid="add-todo-btn">Add Todo</button>
+
+        <Todo todos={todos} removeTodo={removeTodo}/>
     </div>
   )
 }
