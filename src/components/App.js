@@ -7,16 +7,16 @@ const App = () => {
   const [todos, setTodos] = useState([]);
 
   const handleChange = (e) => {
-     const value = e.target.value;
-     setTask(value);      
-  }
+   const value = e.target.value;  // Keep original value (don't trim here)
+   setTask(value);      
+}
 
   const addTask = () => {
-    if(task.length >= 1){
-       setTodos([...todos, task])
-       setTask("")
-    }
+  if(task.trim().length >= 1){  // ✅ Check trimmed value
+     setTodos([...todos, task.trim()])  // ✅ Add trimmed value
+     setTask("")
   }
+}
 
   const removeTodo = (index) => {
      const updateData = todos.filter((_, i) => i !== index)
